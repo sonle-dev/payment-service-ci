@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: payment-service
+  datasource:
+    # Production: set DB_URL / DB_USERNAME / DB_PASSWORD to point at PostgreSQL.
+    # Fallback (CI / local build): in-memory H2, no PostgreSQL service needed.
+    url: ${DB_URL:jdbc:h2:mem:paymentdb;MODE=PostgreSQL}
+    username: ${DB_USERNAME:sa}
+    password: ${DB_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: update

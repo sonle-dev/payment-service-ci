@@ -1,0 +1,53 @@
+name: Payment Service CI
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  # Stage 1: run unit tests
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup Java JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Run unit tests
+        run: |
+          chmod +x ./gradlew
+          ./gradlew test
+
+  # Stage 2: build the JAR, only after tests pass.
+  # Each job runs on a fresh, isolated runner, so this job must
+  # checkout the code and set up Java again on its own.
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup Java JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Build Jar
+        run: |
+          chmod +x ./gradlew
+          ./gradlew bootJar
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: payment-service-artifact
+          path: build/libs/
+          retention-days: 3
