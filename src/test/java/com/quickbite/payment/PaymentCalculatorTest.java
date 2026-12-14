@@ -13,8 +13,7 @@ class PaymentCalculatorTest {
 
     @Test
     void addsShippingAndSubtractsDiscount() {
-        // Intentionally wrong expectation (experiment: build job must be skipped)
-        assertEquals(new BigDecimal("999.00"),
+        assertEquals(new BigDecimal("105.00"),
                 calculator.total(new BigDecimal("100"), new BigDecimal("15"), new BigDecimal("10")));
     }
 
